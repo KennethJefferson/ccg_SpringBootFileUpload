@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Multiple File Upload - Spring Boot</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <style>
+        body {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .upload-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        .upload-icon {
+            font-size: 4rem;
+            color: #11998e;
+            margin-bottom: 20px;
+        }
+        .btn-upload {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+        .btn-upload:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.4);
+        }
+        .form-control:focus {
+            border-color: #11998e;
+            box-shadow: 0 0 0 0.25rem rgba(17, 153, 142, 0.25);
+        }
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 60px;
+            border: 2px dashed #dee2e6;
+        }
+        .result-box.success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .result-box.error {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .nav-links {
+            margin-top: 20px;
+        }
+        .nav-links a {
+            color: #11998e;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .loading {
+            display: none;
+        }
+        .loading.show {
+            display: block;
+        }
+        .spinner-border {
+            color: #11998e;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-card text-center">
+        <div class="upload-icon">📂</div>
+        <h2 class="mb-4">Multiple File Upload</h2>
+        <p class="text-muted mb-4">Select multiple files to upload via AJAX (max 10MB each)</p>
+
+        <form id="formData" method="post" enctype="multipart/form-data">
+            <div class="mb-4">
+                <input type="file" name="files" id="files" class="form-control form-control-lg" multiple required/>
+                <small class="text-muted">Hold Ctrl/Cmd to select multiple files</small>
+            </div>
+            <button type="submit" id="submitButton" class="btn btn-primary btn-upload btn-lg w-100">
+                Upload Files
+            </button>
+        </form>
+
+        <!-- Loading Indicator -->
+        <div class="loading mt-3" id="loadingIndicator">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Uploading...</span>
+            </div>
+            <p class="mt-2">Uploading files...</p>
+        </div>
+
+        <!-- Result Display -->
+        <div class="result-box" id="result">
+            <span class="text-muted">Upload results will appear here</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/upload">Single File Upload</a>
+        </div>
+    </div>
+
+    <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
